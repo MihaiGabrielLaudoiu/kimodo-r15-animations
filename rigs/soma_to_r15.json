@@ -1,0 +1,174 @@
+{
+  "skeleton": "somaskel77",
+  "joint_count": 77,
+  "mapping_status": "verified",
+  "joint_order_source": {
+    "url": "https://github.com/nv-tlabs/kimodo/blob/main/kimodo/skeleton/definitions.py",
+    "raw_url": "https://raw.githubusercontent.com/nv-tlabs/kimodo/main/kimodo/skeleton/definitions.py",
+    "symbol": "SOMASkeleton77.bone_order_names_with_parents",
+    "verified": true,
+    "verified_on": "2026-11-18"
+  },
+  "hierarchy_source": {
+    "url": "https://create.roblox.com/docs/reference/engine/classes/KeyframeSequence",
+    "spec_url": "https://create.roblox.com/docs/avatar/character-bodies/specifications",
+    "verified": true,
+    "verified_on": "2026-11-18"
+  },
+  "scale_meters_to_studs": 3.937007874015748,
+  "fps": 30,
+  "pose_space": "local",
+  "root_position_source": "root_positions",
+  "root_rotation_source": "global_root_heading",
+  "rotation_source": "global_rot_mats",
+  "axes": {
+    "source": "SOMA/Kimodo, Y-up, right-handed",
+    "target": "Roblox, Y-up, right-handed",
+    "position_indices": [0, 1, 2],
+    "position_signs": [1, 1, 1]
+  },
+  "notes": "LowerTorso follows Spine1 and UpperTorso follows Chest; SOMA has no single waist bone, so the remaining spine joints are not represented. The R15 hierarchy is explicit in r15_parent. Rotations are parent-relative: R_b(t) = G_parent(t)^T * G_b(t) using the R15 parent global rotation (Motor6D.Transform semantics); only HumanoidRootPart carries translation, all other poses have identity position. soma_parent_index records the true SOMA parent from joint_order_source and is informational only: several R15 parents differ from it because intermediate SOMA bones (Spine2, Neck1/2, Shoulders) are discarded, so local_rot_mats cannot be copied verbatim. Source: kimodo-gaps.md section 2.5.",
+  "rest_calibration": {
+    "verified": false,
+    "status": "TODO",
+    "source_rest_npz": "TODO: canonical SOMA77 T-pose NPZ (kimodo/assets/skeletons/somaskel77 rest pose; the NPZ uses the standard T-pose, unlike the default BONES-SEED BVH)",
+    "target_rig": "TODO: reference Roblox R15 rig in Studio; record each Motor6D.C1 rotation",
+    "format": "quaternion {w,x,y,z}; null means not yet measured",
+    "definition": "R^S_b(rest) = G_parent(rest)^T * G_b(rest) using the R15 parent; Delta_b(t) = R^S_b(rest)^T * R_b(t); Transform_b(t) = Rot(C1_b)^T * Delta_b(t) * Rot(C1_b)",
+    "notes": "Unverified. While verified=false the converter skips rest alignment and emits R_b(t) = G_parent(t)^T * G_b(t) directly, which already removes the double parent rotation. Fill rest_rotations from a T-pose NPZ and c1_rotations from the Studio rig to map the Kimodo rest pose to identity Transform. HumanoidRootPart is heading-driven and has no rest entry.",
+    "rest_rotations": {
+      "LowerTorso": null,
+      "UpperTorso": null,
+      "Head": null,
+      "LeftUpperArm": null,
+      "LeftLowerArm": null,
+      "LeftHand": null,
+      "RightUpperArm": null,
+      "RightLowerArm": null,
+      "RightHand": null,
+      "LeftUpperLeg": null,
+      "LeftLowerLeg": null,
+      "LeftFoot": null,
+      "RightUpperLeg": null,
+      "RightLowerLeg": null,
+      "RightFoot": null
+    },
+    "c1_rotations": {
+      "LowerTorso": null,
+      "UpperTorso": null,
+      "Head": null,
+      "LeftUpperArm": null,
+      "LeftLowerArm": null,
+      "LeftHand": null,
+      "RightUpperArm": null,
+      "RightLowerArm": null,
+      "RightHand": null,
+      "LeftUpperLeg": null,
+      "LeftLowerLeg": null,
+      "LeftFoot": null,
+      "RightUpperLeg": null,
+      "RightLowerLeg": null,
+      "RightFoot": null
+    }
+  },
+  "bones": {
+    "HumanoidRootPart": {
+      "joint_index": 0,
+      "joint_name": "Hips",
+      "r15_parent": null,
+      "soma_parent_index": null,
+      "position": "root_positions",
+      "rotation": "global_root_heading"
+    },
+    "LowerTorso": {
+      "joint_index": 1,
+      "joint_name": "Spine1",
+      "r15_parent": "HumanoidRootPart",
+      "soma_parent_index": 0
+    },
+    "UpperTorso": {
+      "joint_index": 3,
+      "joint_name": "Chest",
+      "r15_parent": "LowerTorso",
+      "soma_parent_index": 2
+    },
+    "Head": {
+      "joint_index": 6,
+      "joint_name": "Head",
+      "r15_parent": "UpperTorso",
+      "soma_parent_index": 5
+    },
+    "LeftUpperArm": {
+      "joint_index": 12,
+      "joint_name": "LeftArm",
+      "r15_parent": "UpperTorso",
+      "soma_parent_index": 11
+    },
+    "LeftLowerArm": {
+      "joint_index": 13,
+      "joint_name": "LeftForeArm",
+      "r15_parent": "LeftUpperArm",
+      "soma_parent_index": 12
+    },
+    "LeftHand": {
+      "joint_index": 14,
+      "joint_name": "LeftHand",
+      "r15_parent": "LeftLowerArm",
+      "soma_parent_index": 13
+    },
+    "RightUpperArm": {
+      "joint_index": 40,
+      "joint_name": "RightArm",
+      "r15_parent": "UpperTorso",
+      "soma_parent_index": 39
+    },
+    "RightLowerArm": {
+      "joint_index": 41,
+      "joint_name": "RightForeArm",
+      "r15_parent": "RightUpperArm",
+      "soma_parent_index": 40
+    },
+    "RightHand": {
+      "joint_index": 42,
+      "joint_name": "RightHand",
+      "r15_parent": "RightLowerArm",
+      "soma_parent_index": 41
+    },
+    "LeftUpperLeg": {
+      "joint_index": 67,
+      "joint_name": "LeftLeg",
+      "r15_parent": "LowerTorso",
+      "soma_parent_index": 0
+    },
+    "LeftLowerLeg": {
+      "joint_index": 68,
+      "joint_name": "LeftShin",
+      "r15_parent": "LeftUpperLeg",
+      "soma_parent_index": 67
+    },
+    "LeftFoot": {
+      "joint_index": 69,
+      "joint_name": "LeftFoot",
+      "r15_parent": "LeftLowerLeg",
+      "soma_parent_index": 68
+    },
+    "RightUpperLeg": {
+      "joint_index": 72,
+      "joint_name": "RightLeg",
+      "r15_parent": "LowerTorso",
+      "soma_parent_index": 0
+    },
+    "RightLowerLeg": {
+      "joint_index": 73,
+      "joint_name": "RightShin",
+      "r15_parent": "RightUpperLeg",
+      "soma_parent_index": 72
+    },
+    "RightFoot": {
+      "joint_index": 74,
+      "joint_name": "RightFoot",
+      "r15_parent": "RightLowerLeg",
+      "soma_parent_index": 73
+    }
+  }
+}
